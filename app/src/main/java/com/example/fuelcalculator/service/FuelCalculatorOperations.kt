@@ -1,4 +1,4 @@
-package com.example.fuelcalculator
+package com.example.fuelcalculator.service
 
 class FuelCalculatorOperations(
     private val hValue: Double,
@@ -36,13 +36,13 @@ class FuelCalculatorOperations(
         )
     }
 
-    fun calculateLowerHeatingValue(): Double = 339 * cValue + 1030 * hValue - 108.8 * (oValue - sValue) - 25 * wValue
+    fun calculateLowerHeatingValue(): Double = (339 * cValue + 1030 * hValue - 108.8 * (oValue - sValue) - 25 * wValue) / 1000
 
-    fun calculateLowerHeatingValueDry(): Double = (calculateLowerHeatingValue() + 0.025 * wValue) * (100 / (100 - wValue))
+    fun calculateLowerHeatingValueDry(): Double = (calculateLowerHeatingValue()  + 0.025 * wValue) * (100 / (100 - wValue))
 
-    fun calculateLowerHeatingValueCombustible(): Double = (calculateLowerHeatingValue() + 0.025 * wValue) * (100 / (100 - wValue - aValue))
+    fun calculateLowerHeatingValueCombustible(): Double = (calculateLowerHeatingValue()  + 0.025 * wValue) * (100 / (100 - wValue - aValue))
 
-    fun getConstantFuelComponentValues(): Map<String, Double> {
+    fun getConstantFuelComponentValues(): Map<String, Double> { 8.62
         return mapOf(
             "H" to 11.2,
             "C" to 85.5,
